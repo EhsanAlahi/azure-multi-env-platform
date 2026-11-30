@@ -6,13 +6,13 @@ This repo rebuilds the target platform in Terraform, with no client code or iden
 
 ## Before: AWS source architecture
 
-![AWS source architecture](docs/images/before-aws.jpg)
+![AWS source architecture](docs/images/before-aws.png)
 
 CloudFront + WAF in front of an ALB, with a web service and backend API on ECS Fargate in private subnets across 2 availability zones. MongoDB Atlas was reached over AWS PrivateLink, and builds came from Bitbucket into ECR. The same stack was repeated across 7 environments.
 
 ## After: Azure target architecture
 
-![Azure target architecture](docs/images/target-azure.jpg)
+![Azure target architecture](docs/images/target-azure.png)
 
 - **One Entra tenant**, **7 workload subscriptions** and **1 shared platform subscription**.
 - **Platform subscription (hub):** hub VNet, private DNS zones and Azure Container Registry, shared by all environments.
